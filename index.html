@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freedom Wall - Share Your Thoughts Freely</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Freedom Wall</h1>
+                <p>Share your thoughts freely and anonymously</p>
+            </div>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Post Creation Form -->
+        <section class="create-post-section">
+            <h2>Create a Post</h2>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="postTitle">Post Title *</label>
+                    <input 
+                        type="text" 
+                        id="postTitle" 
+                        placeholder="Enter post title" 
+                        required
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Content *</label>
+                    <textarea 
+                        id="postContent" 
+                        placeholder="Share your thoughts here..." 
+                        required
+                        rows="5"
+                        maxlength="2000"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/2000 characters
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="postAuthor">Author Name (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="postAuthor" 
+                        placeholder="Leave blank for Anonymous" 
+                        maxlength="50"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">Post</button>
+            </form>
+        </section>
+
+        <!-- Posts Feed -->
+        <section class="posts-section">
+            <h2>Posts Feed</h2>
+            <div id="postsFeed" class="posts-feed">
+                <!-- Posts will be dynamically inserted here -->
+                <div class="loading">Loading posts...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for Comments -->
+    <div id="commentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Comments</h2>
+            <div id="commentsList" class="comments-list">
+                <!-- Comments will be dynamically inserted here -->
+            </div>
+            <form id="commentForm" class="comment-form">
+                <div class="form-group">
+                    <label for="commentAuthor">Your Name (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="commentAuthor" 
+                        placeholder="Leave blank for Anonymous" 
+                        maxlength="50"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="commentContent">Comment *</label>
+                    <textarea 
+                        id="commentContent" 
+                        placeholder="Add your comment..." 
+                        required
+                        rows="3"
+                        maxlength="500"
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Comment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

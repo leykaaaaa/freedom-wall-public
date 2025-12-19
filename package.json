@@ -1,0 +1,25 @@
+{
+  "name": "freedom-wall",
+  "version": "1.0.0",
+  "description": "A Freedom Wall Blog System where users can share thoughts freely and anonymously",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -c-1",
+    "serve": "npx http-server",
+    "start": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "freedom",
+    "blog",
+    "anonymous",
+    "sharing",
+    "thoughts"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
