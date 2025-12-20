@@ -90,7 +90,8 @@ async function handlePostSubmit(e) {
         const response = await fetch('/.netlify/functions/posts', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                        // After creating a post, reload posts from the server
+                        await loadPosts();
             },
             body: JSON.stringify({
                 title: title,
@@ -179,7 +180,8 @@ function createPostHTML(post) {
                     <button class="like-btn ${likedClass}" data-post-id="${post.id}" title="Like this post">
                         ${likeIcon}
                     </button>
-                    <span class="like-count">${post.likes}</span>
+                    // After adding a comment, reload posts from the server
+                    await loadPosts();
                 </div>
                 <button class="comment-btn" data-post-id="${post.id}" title="View and add comments">
                     💬 Comments
